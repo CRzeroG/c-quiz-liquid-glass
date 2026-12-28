@@ -4,8 +4,9 @@
 
 ## 下载
 
-- **桌面版完整包（推荐）**：[C语言刷题液态玻璃-v1.3.2-win-x64.zip](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/latest) —— 解压后双击 `C语言刷题液态玻璃.exe` 即可使用，请保留整个文件夹。
-- **单独 exe**：[C语言刷题液态玻璃.exe](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/latest)（需配合同目录的 dll、resources 等文件运行，建议下载上面的完整压缩包）。
+- **桌面版完整包（推荐）**：[C.-v1.3.2-win-x64.zip](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/download/v1.3.2/C.-v1.3.2-win-x64.zip) —— GitHub 附件名被转成了英文 `C.-v1.3.2-win-x64.zip`，解压后是 `C语言刷题液态玻璃-v1.3.2-win-x64` 文件夹，双击里面的 `C语言刷题液态玻璃.exe` 即可使用（保留整个文件夹）。
+- **单独 exe**：[C.exe](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/download/v1.3.2/C.exe) —— 即 `C语言刷题液态玻璃.exe`（约 180 MB），需配合同目录的 dll、resources 等文件运行，建议下载上面的完整压缩包。
+- **Release 页面**：[v1.3.2 · 多科目 + 数学公式](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.3.2)
 - **网页版**：[C语言刷题液态玻璃.html](./C语言刷题液态玻璃.html) —— 单文件离线可用，浏览器直接打开。
 
 > GitHub 仓库单文件上限为 100 MB，桌面版 exe 约 180 MB，因此 exe 与完整压缩包放在 Release 附件中；仓库里保存网页版和全部文档。
@@ -18,6 +19,8 @@
 | `使用说明.txt` | 桌面版使用说明（v1.3.2） |
 | `题库格式说明.md` | 科目题库 JSON 格式、字段说明、数学公式写法与符号表 |
 | `示例题库-高数.json` | 高数示例题库（LaTeX 公式示例，可在 设置 → 科目与题库 导入） |
+| `C.-v1.3.2-win-x64.zip`（Release 附件） | 完整便携包（解压即用） |
+| `C.exe`（Release 附件） | 单独主程序 exe |
 
 ## 版本亮点（v1.3.2）
 
