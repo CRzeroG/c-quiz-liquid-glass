@@ -1,0 +1,372 @@
+{
+  "format": "cquiz-subject-v1",
+  "id": "gaoshu",
+  "name": "不定积分",
+  "badge": "数",
+  "source": "《高等数学（第八版）上册》第四章 不定积分·总习题四（1—40题）",
+  "chapters": [
+    "总习题四 不定积分"
+  ],
+  "questions": [
+    {
+      "i": 1,
+      "c": 0,
+      "t": "r",
+      "n": 1,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{e^{x}-e^{-x}}$$",
+      "a": "$\\dfrac{1}{2}\\ln\\left|\\dfrac{e^{x}-1}{e^{x}+1}\\right|+C$",
+      "e": "分子、分母同乘 $e^{x}$，令 $u=e^{x}$，则原式 $=\\dfrac{1}{2}\\int\\left(\\dfrac{1}{u-1}-\\dfrac{1}{u+1}\\right)du=\\dfrac{1}{2}\\ln\\left|\\dfrac{u-1}{u+1}\\right|+C$。"
+    },
+    {
+      "i": 2,
+      "c": 0,
+      "t": "r",
+      "n": 2,
+      "st": "求不定积分：$$\\int \\dfrac{x}{(1-x)^{3}}\\,dx$$",
+      "a": "$-\\dfrac{1}{1-x}+\\dfrac{1}{2(1-x)^{2}}+C$",
+      "e": "令 $u=1-x$，则 $x=1-u$，$dx=-du$，原式 $=\\int\\left(\\dfrac{1}{u^{2}}-\\dfrac{1}{u^{3}}\\right)du=-\\dfrac{1}{u}+\\dfrac{1}{2u^{2}}+C$。"
+    },
+    {
+      "i": 3,
+      "c": 0,
+      "t": "r",
+      "n": 3,
+      "st": "求不定积分：$$\\int \\dfrac{x^{2}}{a^{6}-x^{6}}\\,dx$$",
+      "a": "$\\dfrac{1}{6a^{3}}\\ln\\left|\\dfrac{a^{3}+x^{3}}{a^{3}-x^{3}}\\right|+C$",
+      "e": "利用 $d(x^{3})=3x^{2}dx$，令 $u=x^{3}$，则原式 $=\\dfrac{1}{3}\\int\\dfrac{du}{a^{6}-u^{2}}=\\dfrac{1}{6a^{3}}\\ln\\left|\\dfrac{a^{3}+u}{a^{3}-u}\\right|+C$。"
+    },
+    {
+      "i": 4,
+      "c": 0,
+      "t": "r",
+      "n": 4,
+      "st": "求不定积分：$$\\int \\dfrac{1+\\cos x}{x+\\sin x}\\,dx$$",
+      "a": "$\\ln\\left|x+\\sin x\\right|+C$",
+      "e": "因为 $d(x+\\sin x)=(1+\\cos x)dx$，所以原式 $=\\int\\dfrac{d(x+\\sin x)}{x+\\sin x}=\\ln\\left|x+\\sin x\\right|+C$。"
+    },
+    {
+      "i": 5,
+      "c": 0,
+      "t": "r",
+      "n": 5,
+      "st": "求不定积分：$$\\int \\dfrac{\\ln\\ln x}{x}\\,dx$$",
+      "a": "$\\ln x\\left(\\ln\\ln x-1\\right)+C$",
+      "e": "令 $t=\\ln x$，则原式 $=\\int\\ln t\\,dt=t\\ln t-t+C=\\ln x\\left(\\ln\\ln x-1\\right)+C$。"
+    },
+    {
+      "i": 6,
+      "c": 0,
+      "t": "r",
+      "n": 6,
+      "st": "求不定积分：$$\\int \\dfrac{\\sin x\\cos x}{1+\\sin^{4}x}\\,dx$$",
+      "a": "$\\dfrac{1}{2}\\arctan\\left(\\sin^{2}x\\right)+C$",
+      "e": "令 $u=\\sin^{2}x$，则 $du=2\\sin x\\cos x\\,dx$，原式 $=\\dfrac{1}{2}\\int\\dfrac{du}{1+u^{2}}=\\dfrac{1}{2}\\arctan\\left(\\sin^{2}x\\right)+C$。"
+    },
+    {
+      "i": 7,
+      "c": 0,
+      "t": "r",
+      "n": 7,
+      "st": "求不定积分：$$\\int \\tan^{4}x\\,dx$$",
+      "a": "$\\dfrac{1}{3}\\tan^{3}x-\\tan x+x+C$",
+      "e": "将 $\\tan^{4}x=\\tan^{2}x(\\sec^{2}x-1)=\\tan^{2}x\\sec^{2}x-\\sec^{2}x+1$，逐项积分得 $\\dfrac{1}{3}\\tan^{3}x-\\tan x+x+C$。"
+    },
+    {
+      "i": 8,
+      "c": 0,
+      "t": "r",
+      "n": 8,
+      "st": "求不定积分：$$\\int \\sin x\\sin 2x\\sin 3x\\,dx$$",
+      "a": "$-\\dfrac{1}{16}\\cos 4x-\\dfrac{1}{8}\\cos 2x-\\dfrac{1}{12}\\sin^{2}3x+C$",
+      "e": "先积化和差：$\\sin x\\sin 2x\\sin 3x=\\dfrac{1}{4}(\\sin 2x+\\sin 4x)-\\dfrac{1}{4}\\sin 6x$，再逐项积分并按 PDF 结果写成 $-\\dfrac{1}{12}\\sin^{2}3x$ 的形式（常数差并入 $C$）。"
+    },
+    {
+      "i": 9,
+      "c": 0,
+      "t": "r",
+      "n": 9,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{x(x^{6}+4)}$$",
+      "a": "$\\dfrac{1}{4}\\ln|x|-\\dfrac{1}{24}\\ln(x^{6}+4)+C$",
+      "e": "令 $x=\\dfrac{1}{u}$，则原式 $=-\\int\\dfrac{u^{5}}{1+4u^{6}}du=-\\dfrac{1}{24}\\ln(1+4u^{6})+C$；代回并利用 $\\ln(1+4x^{-6})=\\ln\\dfrac{x^{6}+4}{x^{6}}$ 即得结果。"
+    },
+    {
+      "i": 10,
+      "c": 0,
+      "t": "r",
+      "n": 10,
+      "st": "求不定积分：$$\\int \\sqrt{\\dfrac{a+x}{a-x}}\\,dx$$",
+      "a": "$a\\arcsin\\dfrac{x}{a}-\\sqrt{a^{2}-x^{2}}+C$",
+      "e": "令 $x=a\\sin t$（$-\\dfrac{\\pi}{2}<t<\\dfrac{\\pi}{2}$），则原式 $=a\\int(1+\\sin t)dt=a(t-\\cos t)+C$，回代 $t=\\arcsin\\dfrac{x}{a}$、$\\cos t=\\dfrac{\\sqrt{a^{2}-x^{2}}}{a}$。"
+    },
+    {
+      "i": 11,
+      "c": 0,
+      "t": "r",
+      "n": 11,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{\\sqrt{x(1+x)}}$$",
+      "a": "$\\ln\\left|2x+1+2\\sqrt{x(1+x)}\\right|+C$",
+      "e": "当 $x>0$ 时令 $u=\\sqrt{x}$，则原式 $=2\\int\\dfrac{du}{\\sqrt{1+u^{2}}}=2\\ln\\left(u+\\sqrt{1+u^{2}}\\right)+C$，即 $\\ln\\left(2x+1+2\\sqrt{x(1+x)}\\right)+C$；$x<-1$ 时结果形式相同。"
+    },
+    {
+      "i": 12,
+      "c": 0,
+      "t": "r",
+      "n": 12,
+      "st": "求不定积分：$$\\int x\\cos^{2}x\\,dx$$",
+      "a": "$\\dfrac{x^{2}}{4}+\\dfrac{x\\sin 2x}{4}+\\dfrac{\\cos 2x}{8}+C$",
+      "e": "用 $\\cos^{2}x=\\dfrac{1+\\cos 2x}{2}$，原式 $=\\dfrac{1}{2}\\int x\\,dx+\\dfrac{1}{2}\\int x\\cos 2x\\,dx$；后一项分部积分得 $\\dfrac{x\\sin 2x}{4}+\\dfrac{\\cos 2x}{8}$。"
+    },
+    {
+      "i": 13,
+      "c": 0,
+      "t": "r",
+      "n": 13,
+      "st": "求不定积分：$$\\int e^{ax}\\cos bx\\,dx$$",
+      "a": "$\\begin{cases}\\dfrac{e^{ax}}{a^{2}+b^{2}}(a\\cos bx+b\\sin bx)+C, & a\\ne 0,\\\\ \\dfrac{\\sin bx}{b}+C, & a=0,\\ b\\ne 0,\\\\ x+C, & a=0,\\ b=0.\\end{cases}$",
+      "e": "当 $a\\ne 0$ 时连续两次分部积分，解出原积分得 $\\dfrac{e^{ax}}{a^{2}+b^{2}}(a\\cos bx+b\\sin bx)+C$；当 $a=0$ 时按 $b\\ne 0$ 与 $b=0$ 分别积分。"
+    },
+    {
+      "i": 14,
+      "c": 0,
+      "t": "r",
+      "n": 14,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{\\sqrt{1+e^{x}}}$$",
+      "a": "$\\ln\\dfrac{\\sqrt{1+e^{x}}-1}{\\sqrt{1+e^{x}}+1}+C$",
+      "e": "令 $u=\\sqrt{1+e^{x}}$，则 $x=\\ln(u^{2}-1)$，$dx=\\dfrac{2u}{u^{2}-1}du$，原式 $=\\int\\dfrac{2}{u^{2}-1}du=\\ln\\left|\\dfrac{u-1}{u+1}\\right|+C$。"
+    },
+    {
+      "i": 15,
+      "c": 0,
+      "t": "r",
+      "n": 15,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{x^{2}\\sqrt{x^{2}-1}}$$",
+      "a": "$\\dfrac{\\sqrt{x^{2}-1}}{x}+C$",
+      "e": "令 $x=\\dfrac{1}{u}$，在 $x>0$ 时原式 $=-\\int\\dfrac{u}{\\sqrt{1-u^{2}}}du=\\sqrt{1-u^{2}}+C=\\dfrac{\\sqrt{x^{2}-1}}{x}+C$；$x<0$ 时结果相同。"
+    },
+    {
+      "i": 16,
+      "c": 0,
+      "t": "r",
+      "n": 16,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{(a^{2}-x^{2})^{5/2}}$$",
+      "a": "$\\dfrac{1}{3a^{4}}\\left[\\dfrac{x^{3}}{(a^{2}-x^{2})^{3/2}}+\\dfrac{3x}{\\sqrt{a^{2}-x^{2}}}\\right]+C$",
+      "e": "令 $x=a\\sin t$（$-\\dfrac{\\pi}{2}<t<\\dfrac{\\pi}{2}$），原式 $=\\dfrac{1}{a^{4}}\\int\\sec^{4}t\\,dt=\\dfrac{1}{a^{4}}\\int(1+\\tan^{2}t)d(\\tan t)=\\dfrac{1}{a^{4}}\\left(\\dfrac{\\tan^{3}t}{3}+\\tan t\\right)+C$，再回代。"
+    },
+    {
+      "i": 17,
+      "c": 0,
+      "t": "r",
+      "n": 17,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{x^{4}\\sqrt{1+x^{2}}}$$",
+      "a": "$-\\dfrac{1}{3}\\dfrac{\\sqrt{(1+x^{2})^{3}}}{x^{3}}+\\dfrac{\\sqrt{1+x^{2}}}{x}+C$",
+      "e": "令 $x=\\dfrac{1}{u}$，原式 $=-\\int\\dfrac{u^{3}}{\\sqrt{1+u^{2}}}du=-\\int\\left(u\\sqrt{1+u^{2}}-\\dfrac{u}{\\sqrt{1+u^{2}}}\\right)du=-\\dfrac{1}{3}(1+u^{2})^{3/2}+\\sqrt{1+u^{2}}+C$，代回即可。"
+    },
+    {
+      "i": 18,
+      "c": 0,
+      "t": "r",
+      "n": 18,
+      "st": "求不定积分：$$\\int \\sqrt{x}\\sin\\sqrt{x}\\,dx$$",
+      "a": "$-2x\\cos\\sqrt{x}+4\\sqrt{x}\\sin\\sqrt{x}+4\\cos\\sqrt{x}+C$",
+      "e": "令 $u=\\sqrt{x}$，则 $x=u^{2}$，$dx=2u\\,du$，原式 $=2\\int u^{2}\\sin u\\,du$；两次分部积分得 $-2u^{2}\\cos u+4u\\sin u+4\\cos u+C$，再回代。"
+    },
+    {
+      "i": 19,
+      "c": 0,
+      "t": "r",
+      "n": 19,
+      "st": "求不定积分：$$\\int \\ln(1+x^{2})\\,dx$$",
+      "a": "$x\\ln(1+x^{2})-2x+2\\arctan x+C$",
+      "e": "分部积分：原式 $=x\\ln(1+x^{2})-\\int\\dfrac{2x^{2}}{1+x^{2}}dx=x\\ln(1+x^{2})-2x+2\\arctan x+C$。"
+    },
+    {
+      "i": 20,
+      "c": 0,
+      "t": "r",
+      "n": 20,
+      "st": "求不定积分：$$\\int \\dfrac{\\sin^{2}x}{\\cos^{3}x}\\,dx$$",
+      "a": "$\\dfrac{1}{2}\\sec x\\tan x-\\dfrac{1}{2}\\ln\\left|\\sec x+\\tan x\\right|+C$",
+      "e": "将 $\\dfrac{\\sin^{2}x}{\\cos^{3}x}=\\tan^{2}x\\sec x=\\sec^{3}x-\\sec x$，结合 $\\int\\sec^{3}x\\,dx=\\dfrac{1}{2}(\\sec x\\tan x+\\ln|\\sec x+\\tan x|)$ 逐项积分。"
+    },
+    {
+      "i": 21,
+      "c": 0,
+      "t": "r",
+      "n": 21,
+      "st": "求不定积分：$$\\int \\arctan\\sqrt{x}\\,dx$$",
+      "a": "$(1+x)\\arctan\\sqrt{x}-\\sqrt{x}+C$",
+      "e": "取 $u=\\arctan\\sqrt{x}$、$dv=dx$，并取原函数 $v=1+x$，则原式 $=(1+x)\\arctan\\sqrt{x}-\\int\\dfrac{1}{2\\sqrt{x}}dx=(1+x)\\arctan\\sqrt{x}-\\sqrt{x}+C$。"
+    },
+    {
+      "i": 22,
+      "c": 0,
+      "t": "r",
+      "n": 22,
+      "st": "求不定积分：$$\\int \\dfrac{\\sqrt{1+\\cos x}}{\\sin x}\\,dx$$",
+      "a": "$\\sqrt{2}\\ln\\left(\\left|\\csc\\dfrac{x}{2}\\right|-\\left|\\cot\\dfrac{x}{2}\\right|\\right)+C$",
+      "e": "利用 $1+\\cos x=2\\cos^{2}\\dfrac{x}{2}$、$\\sin x=2\\sin\\dfrac{x}{2}\\cos\\dfrac{x}{2}$，约分后按 $\\cos\\dfrac{x}{2}$ 的正负讨论；两种情形可统一写成上述含绝对值的结果。"
+    },
+    {
+      "i": 23,
+      "c": 0,
+      "t": "r",
+      "n": 23,
+      "st": "求不定积分：$$\\int \\dfrac{x^{3}}{(1+x^{8})^{2}}\\,dx$$",
+      "a": "$\\dfrac{1}{8}\\arctan(x^{4})+\\dfrac{x^{4}}{8(1+x^{8})}+C$",
+      "e": "令 $u=x^{4}$，原式 $=\\dfrac{1}{4}\\int\\dfrac{du}{(1+u^{2})^{2}}$；再令 $u=\\tan t$，得 $\\dfrac{1}{4}\\int\\cos^{2}t\\,dt=\\dfrac{2t+\\sin 2t}{16}+C$，回代 $t=\\arctan u$ 即得。"
+    },
+    {
+      "i": 24,
+      "c": 0,
+      "t": "r",
+      "n": 24,
+      "st": "求不定积分：$$\\int \\dfrac{x^{11}}{x^{8}+3x^{4}+2}\\,dx$$",
+      "a": "$\\dfrac{x^{4}}{4}+\\ln\\dfrac{\\sqrt[4]{1+x^{4}}}{2+x^{4}}+C$",
+      "e": "令 $u=x^{4}$，则 $x^{11}dx=\\dfrac{1}{4}u^{2}du$，原式 $=\\dfrac{1}{4}\\int\\dfrac{u^{2}}{u^{2}+3u+2}du=\\dfrac{1}{4}\\int\\left(1+\\dfrac{1}{u+1}-\\dfrac{4}{u+2}\\right)du$，积分后代回。"
+    },
+    {
+      "i": 25,
+      "c": 0,
+      "t": "r",
+      "n": 25,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{16-x^{4}}$$",
+      "a": "$\\dfrac{1}{32}\\ln\\left|\\dfrac{2+x}{2-x}\\right|+\\dfrac{1}{16}\\arctan\\dfrac{x}{2}+C$",
+      "e": "部分分式分解：$\\dfrac{1}{16-x^{4}}=\\dfrac{1}{32(2-x)}+\\dfrac{1}{32(2+x)}+\\dfrac{1}{8(4+x^{2})}$，逐项积分即得。"
+    },
+    {
+      "i": 26,
+      "c": 0,
+      "t": "r",
+      "n": 26,
+      "st": "求不定积分：$$\\int \\dfrac{\\sin x}{1+\\sin x}\\,dx$$",
+      "a": "$\\sec x-\\tan x+x+C$",
+      "e": "方法一令 $u=\\tan\\dfrac{x}{2}$，得 $\\dfrac{2}{1+u}+2\\arctan u+C$；方法二将 $\\dfrac{\\sin x}{1+\\sin x}=1-\\dfrac{1}{1+\\sin x}$ 后化简，得 $\\sec x-\\tan x+x+C$（两种形式仅差常数）。"
+    },
+    {
+      "i": 27,
+      "c": 0,
+      "t": "r",
+      "n": 27,
+      "st": "求不定积分：$$\\int \\dfrac{x+\\sin x}{1+\\cos x}\\,dx$$",
+      "a": "$x\\tan\\dfrac{x}{2}+C$",
+      "e": "因为 $\\dfrac{x+\\sin x}{1+\\cos x}=\\dfrac{x}{2}\\sec^{2}\\dfrac{x}{2}+\\tan\\dfrac{x}{2}$，且 $d\\left(x\\tan\\dfrac{x}{2}\\right)=\\tan\\dfrac{x}{2}dx+\\dfrac{x}{2}\\sec^{2}\\dfrac{x}{2}dx$，故原式 $=x\\tan\\dfrac{x}{2}+C$。"
+    },
+    {
+      "i": 28,
+      "c": 0,
+      "t": "r",
+      "n": 28,
+      "st": "求不定积分：$$\\int e^{\\sin x}\\dfrac{x\\cos^{3}x-\\sin x}{\\cos^{2}x}\\,dx$$",
+      "a": "$(x-\\sec x)e^{\\sin x}+C$",
+      "e": "拆项得 $x e^{\\sin x}\\cos x-e^{\\sin x}\\tan x\\sec x$；第一项凑成 $\\int x\\,d(e^{\\sin x})$，第二项凑成 $-\\int e^{\\sin x}d(\\sec x)$，分部积分即得。"
+    },
+    {
+      "i": 29,
+      "c": 0,
+      "t": "r",
+      "n": 29,
+      "st": "求不定积分：$$\\int \\dfrac{\\sqrt[3]{x}}{x(\\sqrt{x}+\\sqrt[3]{x})}\\,dx$$",
+      "a": "$\\ln\\left|\\dfrac{x}{(\\sqrt[6]{x}+1)^{6}}\\right|+C$",
+      "e": "令 $u=\\sqrt[6]{x}$，则 $x=u^{6}$，$dx=6u^{5}du$，原式 $=6\\int\\dfrac{du}{u(u+1)}=6\\ln\\left|\\dfrac{u}{u+1}\\right|+C$，代回即可。"
+    },
+    {
+      "i": 30,
+      "c": 0,
+      "t": "r",
+      "n": 30,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{(1+e^{x})^{2}}$$",
+      "a": "$x-\\ln(1+e^{x})+\\dfrac{1}{1+e^{x}}+C$",
+      "e": "令 $u=e^{x}$，原式 $=\\int\\dfrac{du}{u(1+u)^{2}}=\\int\\left(\\dfrac{1}{u}-\\dfrac{1}{1+u}-\\dfrac{1}{(1+u)^{2}}\\right)du=\\ln|u|-\\ln(1+u)+\\dfrac{1}{1+u}+C$，代回。"
+    },
+    {
+      "i": 31,
+      "c": 0,
+      "t": "r",
+      "n": 31,
+      "st": "求不定积分：$$\\int \\dfrac{e^{3x}+e^{x}}{e^{4x}-e^{2x}+1}\\,dx$$",
+      "a": "$\\arctan\\left(e^{x}-e^{-x}\\right)+C$",
+      "e": "分子、分母同除以 $e^{2x}$，原式 $=\\int\\dfrac{e^{x}+e^{-x}}{(e^{x}-e^{-x})^{2}+1}dx=\\int\\dfrac{d(e^{x}-e^{-x})}{(e^{x}-e^{-x})^{2}+1}=\\arctan(e^{x}-e^{-x})+C$。"
+    },
+    {
+      "i": 32,
+      "c": 0,
+      "t": "r",
+      "n": 32,
+      "st": "求不定积分：$$\\int \\dfrac{xe^{x}}{(e^{x}+1)^{2}}\\,dx$$",
+      "a": "$-\\dfrac{x}{e^{x}+1}-\\ln(1+e^{-x})+C$",
+      "e": "分部积分：原式 $=-\\int x\\,d\\left(\\dfrac{1}{e^{x}+1}\\right)=-\\dfrac{x}{e^{x}+1}+\\int\\dfrac{dx}{e^{x}+1}$；又 $\\int\\dfrac{dx}{e^{x}+1}=\\int\\dfrac{e^{-x}}{1+e^{-x}}dx=-\\ln(1+e^{-x})$。"
+    },
+    {
+      "i": 33,
+      "c": 0,
+      "t": "r",
+      "n": 33,
+      "st": "求不定积分：$$\\int \\ln^{2}\\left(x+\\sqrt{1+x^{2}}\\right)\\,dx$$",
+      "a": "$x\\ln^{2}\\left(x+\\sqrt{1+x^{2}}\\right)-2\\sqrt{1+x^{2}}\\ln\\left(x+\\sqrt{1+x^{2}}\\right)+2x+C$",
+      "e": "取 $u=\\ln^{2}(x+\\sqrt{1+x^{2}})$、$dv=dx$ 分部积分；剩余积分再令 $v=\\sqrt{1+x^{2}}$ 分部积分，化简得上述结果。"
+    },
+    {
+      "i": 34,
+      "c": 0,
+      "t": "r",
+      "n": 34,
+      "st": "求不定积分：$$\\int \\dfrac{\\ln x}{(1+x^{2})^{3/2}}\\,dx$$",
+      "a": "$\\dfrac{x\\ln x}{\\sqrt{1+x^{2}}}-\\ln\\left(x+\\sqrt{1+x^{2}}\\right)+C$",
+      "e": "令 $x=\\dfrac{1}{u}$ 后分部积分：原式 $=-\\int\\ln u\\,d\\left((1+u^{2})^{-1/2}\\right)=\\dfrac{x\\ln x}{\\sqrt{1+x^{2}}}-\\int\\dfrac{dx}{\\sqrt{1+x^{2}}}$，故得结果。"
+    },
+    {
+      "i": 35,
+      "c": 0,
+      "t": "r",
+      "n": 35,
+      "st": "求不定积分：$$\\int \\sqrt{1-x^{2}}\\arcsin x\\,dx$$",
+      "a": "$\\dfrac{(\\arcsin x)^{2}}{4}+\\dfrac{x\\sqrt{1-x^{2}}}{2}\\arcsin x-\\dfrac{x^{2}}{4}+C$",
+      "e": "令 $x=\\sin u$，原式 $=\\int u\\cos^{2}u\\,du=\\dfrac{1}{2}\\int u(1+\\cos 2u)du$；两次分部积分后回代 $u=\\arcsin x$、$\\cos u=\\sqrt{1-x^{2}}$。"
+    },
+    {
+      "i": 36,
+      "c": 0,
+      "t": "r",
+      "n": 36,
+      "st": "求不定积分：$$\\int \\dfrac{x^{3}\\arccos x}{\\sqrt{1-x^{2}}}\\,dx$$",
+      "a": "$-\\dfrac{1}{3}\\sqrt{1-x^{2}}(2+x^{2})\\arccos x-\\dfrac{1}{9}x(6+x^{2})+C$",
+      "e": "令 $x=\\cos u$（$0<u<\\pi$），原式 $=-\\int u\\cos^{3}u\\,du=-\\int u\\,d\\left(\\sin u-\\dfrac{1}{3}\\sin^{3}u\\right)$，分部积分并回代 $u=\\arccos x$、$\\sin u=\\sqrt{1-x^{2}}$。"
+    },
+    {
+      "i": 37,
+      "c": 0,
+      "t": "r",
+      "n": 37,
+      "st": "求不定积分：$$\\int \\dfrac{\\cot x}{1+\\sin x}\\,dx$$",
+      "a": "$\\ln\\left|\\dfrac{\\sin x}{1+\\sin x}\\right|+C$",
+      "e": "因为 $\\cot x\\,dx=\\dfrac{d(\\sin x)}{\\sin x}$，令 $u=\\sin x$，原式 $=\\int\\dfrac{du}{u(1+u)}=\\ln\\left|\\dfrac{u}{1+u}\\right|+C$，代回即可。"
+    },
+    {
+      "i": 38,
+      "c": 0,
+      "t": "r",
+      "n": 38,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{\\sin^{3}x\\cos x}$$",
+      "a": "$-\\dfrac{1}{2}\\cot^{2}x-\\ln|\\cot x|+C$",
+      "e": "令 $u=\\cot x$，则原式 $=-\\int u\\left(1+\\dfrac{1}{u^{2}}\\right)du=-\\dfrac{u^{2}}{2}-\\ln|u|+C$，代回 $u=\\cot x$。"
+    },
+    {
+      "i": 39,
+      "c": 0,
+      "t": "r",
+      "n": 39,
+      "st": "求不定积分：$$\\int \\dfrac{dx}{(2+\\cos x)\\sin x}$$",
+      "a": "$\\dfrac{1}{6}\\ln(1-\\cos x)-\\dfrac{1}{2}\\ln(1+\\cos x)+\\dfrac{1}{3}\\ln(2+\\cos x)+C$",
+      "e": "令 $u=\\cos x$，原式 $=\\int\\dfrac{du}{(2+u)(u^{2}-1)}=\\int\\left(\\dfrac{1}{6(u-1)}-\\dfrac{1}{2(u+1)}+\\dfrac{1}{3(u+2)}\\right)du$，积分后代回。"
+    },
+    {
+      "i": 40,
+      "c": 0,
+      "t": "r",
+      "n": 40,
+      "st": "求不定积分：$$\\int \\dfrac{\\sin x\\cos x}{\\sin x+\\cos x}\\,dx$$",
+      "a": "$\\dfrac{1}{2}(\\sin x-\\cos x)-\\dfrac{1}{2\\sqrt{2}}\\ln\\left|\\dfrac{\\tan\\dfrac{x}{2}-1+\\sqrt{2}}{\\tan\\dfrac{x}{2}-1-\\sqrt{2}}\\right|+C$",
+      "e": "方法一：把分子写成 $\\dfrac{1}{2}[(\\sin x+\\cos x)^{2}-1]$，再令 $u=\\tan\\dfrac{x}{2}$ 计算剩余积分；方法二：令 $x+\\dfrac{\\pi}{4}=u$。两种方法结果等价。"
+    }
+  ]
+}
