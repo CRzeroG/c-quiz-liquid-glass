@@ -16,12 +16,14 @@
 
 | 项目 | 当前状态 | 说明 |
 |---|---|---|
-| 最新版本 **v1.6.0** | 本地已打包，**安装包待上传 GitHub Release** | 发布包文件名 `刷题液态玻璃-v1.6.0-win-x64.zip`（约 110.6 MiB），解压后运行 `刷题液态玻璃.exe`（主程序约 180 MB） |
-| GitHub Release | 当前仅有 **v1.3.2** 历史包 | 旧版存档，**不是 v1.6.0** |
+| 最新版本 **v1.6.0** | **已发布至 GitHub Release（Latest）** | Release 附件名 `shuati-liquid-glass-v1.6.0-win-x64.zip`（约 110.6 MiB），解压后运行 `刷题液态玻璃.exe`（主程序约 180 MB） |
+| GitHub Release | **v1.6.0 为 Latest**；v1.3.2 仅为历史存档 | [v1.6.0 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.0) · [最新版直达](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/latest) |
 | 仓库内单文件网页版 | 历史版本 **v1.3.2** | `C语言刷题液态玻璃.html`，离线可用；v1.6.0 最新网页版暂未上传到仓库 |
 | 文档 / 示例题库 / Logo | 已同步至 **v1.6.0** | 见下方文件说明 |
 
-**v1.6.0 Release 发布后**：在 Release 页面下载 `刷题液态玻璃-v1.6.0-win-x64.zip`，解压得到 `刷题液态玻璃-v1.6.0-win-x64` 文件夹，双击其中的 `刷题液态玻璃.exe` 即可。请保留整个文件夹，不要只单独移动 exe。
+**下载安装（v1.6.0）**：打开 [v1.6.0 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.0)，在 **Assets** 里下载 [`shuati-liquid-glass-v1.6.0-win-x64.zip`](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/download/v1.6.0/shuati-liquid-glass-v1.6.0-win-x64.zip)，解压得到 `刷题液态玻璃-v1.6.0-win-x64` 文件夹，双击其中的 `刷题液态玻璃.exe` 即可。请保留整个文件夹，不要只单独移动 exe。
+
+> 文件名说明：维护者本地生成的原始包名为 `刷题液态玻璃-v1.6.0-win-x64.zip`；GitHub 上传附件时会过滤中文文件名，Release 上的实际附件名为 `shuati-liquid-glass-v1.6.0-win-x64.zip`，内容与 SHA-256 完全一致（`5898817ae8c43499b7e2605cca47a453e3797a73a0571a4d7483bf586f4d2276`）。
 
 **相关操作文档**：
 
@@ -56,7 +58,7 @@
 
 ## 快速上手
 
-1. **桌面版**：v1.6.0 Release 发布后，下载 `刷题液态玻璃-v1.6.0-win-x64.zip` → 解压 → 双击 `刷题液态玻璃.exe`；请保留整个文件夹（需带上同目录的 dll、resources 等文件）。
+1. **桌面版**：从 [v1.6.0 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.0) 下载 `shuati-liquid-glass-v1.6.0-win-x64.zip` → 解压 → 双击 `刷题液态玻璃.exe`；请保留整个文件夹（需带上同目录的 dll、resources 等文件）。
 2. **网页版**：当前仓库内可用 `C语言刷题液态玻璃.html`（v1.3.2 历史版）离线刷题；v1.6.0 最新单文件网页版暂未上传到仓库。
 3. **切换科目 / 题库**：首页点「科目」选科目，再在「题库」一栏点选当前科目的题库；也可在「设置 → 科目与题库」点整行切换。
 4. **导入题库**：设置 → 科目与题库 →「导入科目 / 多题库包（.json）」；给已有科目加题库则点该科目下方的「＋ 添加题库」。
