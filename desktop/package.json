@@ -1,0 +1,19 @@
+{
+  "name": "c-quiz-liquid-glass",
+  "productName": "刷题液态玻璃",
+  "version": "1.6.1",
+  "description": "刷题 · 多科目题库 · 桌面版（iOS 26 液态玻璃风格，离线可用；AI Generated）",
+  "main": "main.js",
+  "author": "CRzeroG",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "prestart": "node prepare.mjs",
+    "start": "electron .",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^33.4.11"
+  }
+}
