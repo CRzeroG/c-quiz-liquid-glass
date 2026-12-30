@@ -15,7 +15,7 @@ const out = process.env.CQUIZ_OUT || path.join(here, 'out');
 const appPaths = await packager({
   dir: here,
   out,
-  name: '刷题液态玻璃',
+  name: '刷题',
   platform: 'win32',
   arch: 'x64',
   overwrite: true,
@@ -26,9 +26,9 @@ const appPaths = await packager({
   appCopyright: 'Copyright © 2026 CRzeroG · AI Generated · MIT License',
   win32metadata: {
     CompanyName: 'CRzeroG',
-    FileDescription: '刷题 · 液态玻璃 v' + pkg.version,
-    ProductName: '刷题液态玻璃',
-    OriginalFilename: '刷题液态玻璃.exe'
+    FileDescription: '刷题 v' + pkg.version,
+    ProductName: '刷题',
+    OriginalFilename: '刷题.exe'
   },
   ignore: [/^\/out($|\/)/, /^\/node_modules($|\/)/, /\.txt$/, /smoke_/, /\.b64$/, /\.mjs$/]
 });

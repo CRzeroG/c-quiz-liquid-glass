@@ -1,12 +1,12 @@
-// 刷题 · 液态玻璃版 · Electron 主进程（多科目 → 多题库，离线运行）
+// 刷题 · Electron 主进程（多科目 → 多题库，离线运行）
 const { app, BrowserWindow, ipcMain, Menu, shell } = require('electron');
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
 
 const isSmoke = process.env.CQUIZ_SMOKE === '1';
-if (isSmoke) app.setPath('userData', path.join(os.tmpdir(), 'cquiz-glass-smoke-profile'));
-// 应用改名为「刷题液态玻璃」后继续沿用旧数据目录，保证历史科目、题库与刷题进度无缝继承
+if (isSmoke) app.setPath('userData', path.join(os.tmpdir(), 'shuati-smoke-profile'));
+// 内部数据目录沿用旧路径，保证历史科目、题库、日期统计与刷题进度无缝继承
 else app.setPath('userData', path.join(app.getPath('appData'), 'C语言刷题液态玻璃'));
 
 // 只允许运行一个实例：再次双击 exe 时激活已有窗口
@@ -26,7 +26,7 @@ if (!gotLock) {
       frame: false,
       show: false,
       backgroundColor: '#000000',
-      title: '刷题 · 液态玻璃',
+      title: '刷题',
       icon: path.join(__dirname, 'icon.ico'),
       webPreferences: {
         preload: path.join(__dirname, 'preload.js'),
@@ -248,9 +248,9 @@ if (!gotLock) {
           const aboutOk = !!(document.getElementById('aboutCard') && document.getElementById('verPill') && document.getElementById('verPill').textContent === 'v' + APP_VERSION && document.getElementById('btnCheckUpdate') && /github\\.com\\/CRzeroG\\/c-quiz-liquid-glass/.test(document.getElementById('btnGithubRepo').href));
           applyUpdateRelease({ tag_name: 'v9.9.9', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v9.9.9' });
           const updAvail = UPDATE.state === 'available' && !!document.getElementById('btnDownloadUpdate') && /发现新版本 v9\\.9\\.9/.test(document.getElementById('updateStatus').textContent);
-          applyUpdateRelease({ tag_name: 'v1.6.4', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.4' });
+          applyUpdateRelease({ tag_name: 'v1.7.0', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.7.0' });
           const updLatest = UPDATE.state === 'latest' && document.getElementById('updateLink').style.display === 'none';
-          const verCmp = compareVersions('v1.6.4', '1.6.3') === 1 && compareVersions('1.6.4', 'v1.6.4') === 0 && compareVersions('1.6.3', '1.6.4') === -1;
+          const verCmp = compareVersions('v1.7.0', '1.6.4') === 1 && compareVersions('1.7.0', 'v1.7.0') === 0 && compareVersions('1.6.4', '1.7.0') === -1;
           r.push('about=' + aboutOk + '/updAvail=' + updAvail + '/updLatest=' + updLatest + '/verCmp=' + verCmp);
           // --- v1.6.3 拖拽导入：单文件 + 多文件（含备份文件跳过）---
           go('home');
@@ -271,7 +271,7 @@ if (!gotLock) {
           const dpB = { format: 'cquiz-subject-v1', id: 'drop-b', name: '拖入乙', badge: '乙', chapters: ['C1'], questions: [{ i: 1, c: 0, t: 'f', st: '乙题', a: '答案' }] };
           const dt2 = new DataTransfer();
           dt2.items.add(new File([JSON.stringify(dpA)], '拖入甲.json', { type: 'application/json' }));
-          dt2.items.add(new File([JSON.stringify({ format: 'cquiz-backup-v3', app: '刷题液态玻璃' })], '旧备份.json', { type: 'application/json' }));
+          dt2.items.add(new File([JSON.stringify({ format: 'cquiz-backup-v3', app: '刷题' })], '旧备份.json', { type: 'application/json' }));
           dt2.items.add(new File([JSON.stringify(dpB)], '拖入乙.json', { type: 'application/json' }));
           document.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt2 }));
           let dropMulti = false;
@@ -307,14 +307,23 @@ if (!gotLock) {
           const todayRowNow = document.querySelector('.daily-row[data-date="' + todayKeyNow + '"]');
           const bankChips = todayRowNow ? todayRowNow.querySelectorAll('.db-chip').length : 0;
           r.push('statsDaily=' + (!!statsToday && statsToday.total >= 1 && statsHasFlow) + '/desc=' + descOk + '/asc=' + ascOk + '/range7=' + range7Ok + '/legacy=' + legacyOk + '/bankChips=' + bankChips + '/norm=' + (normalizeDailyEntry(5).unknown === 5 && normalizeDailyEntry(5).total === 5));
+          // --- v1.7.0 品牌与去塑料感界面检查 ---
+          const noBrandGlass = !document.title.includes('液态玻璃') && !document.body.innerText.includes('液态玻璃') && (!document.getElementById('aboutVersion') || document.getElementById('aboutVersion').textContent.indexOf('刷题 v') === 0);
+          const heroBg = getComputedStyle(document.querySelector('.hero') || document.createElement('div')).backgroundImage;
+          const cardBackdrop = getComputedStyle(document.querySelector('.card') || document.createElement('div')).backdropFilter;
+          const rimBefore = getComputedStyle(document.querySelector('.card') || document.createElement('div'), '::before').display;
+          const svgGrads = document.querySelectorAll('#brandLogo svg linearGradient,#brandLogo svg radialGradient').length;
+          const flatOk = (heroBg === 'none' || heroBg === '') && (cardBackdrop === 'none' || cardBackdrop === '') && (rimBefore === 'none' || rimBefore === '') && svgGrads === 0; r.push('cleanBrand=' + noBrandGlass + '/flatUI=' + flatOk + (flatOk ? '' : '/vals=' + heroBg + ',' + cardBackdrop + ',' + rimBefore + ',' + svgGrads));
           r.push('ver=' + info.version + '/' + info.electron);
           return r.join(' | ');
         })()`);
         console.log('SMOKE_OK ' + out);
         try {
           const fs = require('fs');
+          await w.webContents.executeJavaScript('localStorage.clear(); location.reload();');
+          await new Promise(r => setTimeout(r, 1700));
           const img = await w.webContents.capturePage();
-          fs.writeFileSync(path.join(os.tmpdir(), 'cquiz-glass-shot.png'), img.toPNG());
+          fs.writeFileSync(path.join(os.tmpdir(), 'shuati-shot.png'), img.toPNG());
         } catch (e2) { console.log('SHOT_FAIL ' + e2.message); }
       } catch (err) {
         console.log('SMOKE_FAIL ' + (err && err.message));
