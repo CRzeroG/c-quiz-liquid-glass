@@ -248,10 +248,39 @@ if (!gotLock) {
           const aboutOk = !!(document.getElementById('aboutCard') && document.getElementById('verPill') && document.getElementById('verPill').textContent === 'v' + APP_VERSION && document.getElementById('btnCheckUpdate') && /github\\.com\\/CRzeroG\\/c-quiz-liquid-glass/.test(document.getElementById('btnGithubRepo').href));
           applyUpdateRelease({ tag_name: 'v9.9.9', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v9.9.9' });
           const updAvail = UPDATE.state === 'available' && !!document.getElementById('btnDownloadUpdate') && /发现新版本 v9\\.9\\.9/.test(document.getElementById('updateStatus').textContent);
-          applyUpdateRelease({ tag_name: 'v1.6.2', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.2' });
+          applyUpdateRelease({ tag_name: 'v1.6.3', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.3' });
           const updLatest = UPDATE.state === 'latest' && document.getElementById('updateLink').style.display === 'none';
-          const verCmp = compareVersions('v1.6.2', '1.6.1') === 1 && compareVersions('1.6.2', 'v1.6.2') === 0 && compareVersions('1.6.1', '1.6.2') === -1;
+          const verCmp = compareVersions('v1.6.3', '1.6.2') === 1 && compareVersions('1.6.3', 'v1.6.3') === 0 && compareVersions('1.6.2', '1.6.3') === -1;
           r.push('about=' + aboutOk + '/updAvail=' + updAvail + '/updLatest=' + updLatest + '/verCmp=' + verCmp);
+          // --- v1.6.3 拖拽导入：单文件 + 多文件（含备份文件跳过）---
+          go('home');
+          const dp1 = { format: 'cquiz-subject-v1', id: 'drop-smoke', name: '拖入冒烟', badge: '拖', chapters: ['第一章'], questions: [{ i: 1, c: 0, t: 's', st: '拖入测试题', o: ['对', '错'], a: 'A' }] };
+          const dt1 = new DataTransfer();
+          dt1.items.add(new File([JSON.stringify(dp1)], '拖入测试.json', { type: 'application/json' }));
+          document.dispatchEvent(new DragEvent('dragenter', { bubbles: true, cancelable: true, dataTransfer: dt1 }));
+          const veilShown = document.getElementById('dropVeil').classList.contains('show');
+          document.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt1 }));
+          let dropSingle = false;
+          for (let k = 0; k < 60; k++) { await new Promise(res => setTimeout(res, 100)); if (allSubjects().some(s => s.id === 'drop-smoke' && s.name === '拖入冒烟')) { dropSingle = true; break; } }
+          r.push('dropUI=' + veilShown + '/dropSingle=' + dropSingle + '/dropQs=' + getSubject('drop-smoke').banks[0].questions.length + '/veilHidden=' + !document.getElementById('dropVeil').classList.contains('show'));
+          const fakeFile = { isFile: true, isDirectory: false, name: '嵌套.json', file: cb => cb(new File([JSON.stringify(dp1)], '嵌套.json', { type: 'application/json' })) };
+          const fakeDir = { isFile: false, isDirectory: true, name: '题库文件夹', createReader: () => { let done = false; return { readEntries: cb => { if (done) cb([]); else { done = true; cb([fakeFile, { isFile: false, isDirectory: false, name: '说明.txt' }]); } } }; } };
+          const dirRes = await resolveDropSnapshots([{ entry: fakeDir }]);
+          r.push('dropDir=' + (dirRes.files.length === 1 && dirRes.files[0].path === '题库文件夹/嵌套.json'));
+          const dpA = { format: 'cquiz-subject-v1', id: 'drop-a', name: '拖入甲', badge: '甲', chapters: ['C1'], questions: [{ i: 1, c: 0, t: 'f', st: '甲题', a: '答案' }] };
+          const dpB = { format: 'cquiz-subject-v1', id: 'drop-b', name: '拖入乙', badge: '乙', chapters: ['C1'], questions: [{ i: 1, c: 0, t: 'f', st: '乙题', a: '答案' }] };
+          const dt2 = new DataTransfer();
+          dt2.items.add(new File([JSON.stringify(dpA)], '拖入甲.json', { type: 'application/json' }));
+          dt2.items.add(new File([JSON.stringify({ format: 'cquiz-backup-v3', app: '刷题液态玻璃' })], '旧备份.json', { type: 'application/json' }));
+          dt2.items.add(new File([JSON.stringify(dpB)], '拖入乙.json', { type: 'application/json' }));
+          document.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt2 }));
+          let dropMulti = false;
+          for (let k = 0; k < 80; k++) { await new Promise(res => setTimeout(res, 100)); if (allSubjects().some(s => s.id === 'drop-a') && allSubjects().some(s => s.id === 'drop-b')) { dropMulti = true; break; } }
+          await new Promise(res => setTimeout(res, 180));
+          const dInfo = document.getElementById('modalRoot') ? document.getElementById('modalRoot').textContent : '';
+          const dropDlg = !!document.getElementById('dlgInfoOk') && /跳过 1 个文件/.test(dInfo) && /完整备份/.test(dInfo) && /拖入甲/.test(dInfo) && /拖入乙/.test(dInfo);
+          if (document.getElementById('dlgInfoOk')) document.getElementById('dlgInfoOk').click();
+          r.push('dropMulti=' + dropMulti + '/dropDlg=' + dropDlg);
           document.getElementById('main').scrollTop = 99999;
           await new Promise(res => setTimeout(res, 450));
           const info = await window.desktopAPI.info();
