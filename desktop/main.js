@@ -242,6 +242,18 @@ if (!gotLock) {
           await new Promise(res => setTimeout(res, 1900));
           const bl2 = await window.desktopAPI.listBackups();
           r.push('backupAPI=' + (!!(br.ok && bl.some(x => x.name === br.name) && rd.ok && rd.data === '{"ok":1}')) + '/preImport=' + bl2.some(x => x.kind === 'before-import') + '/auto=' + bl2.some(x => x.kind === 'auto'));
+          // --- v1.6.2 版本号 / 检查更新 / GitHub 链接 ---
+          r.push('verUI=' + (document.getElementById('sideVer').textContent === 'v' + APP_VERSION && /github\\.com\\/CRzeroG\\/c-quiz-liquid-glass/.test(document.getElementById('sideRepo').href)));
+          go('settings');
+          const aboutOk = !!(document.getElementById('aboutCard') && document.getElementById('verPill') && document.getElementById('verPill').textContent === 'v' + APP_VERSION && document.getElementById('btnCheckUpdate') && /github\\.com\\/CRzeroG\\/c-quiz-liquid-glass/.test(document.getElementById('btnGithubRepo').href));
+          applyUpdateRelease({ tag_name: 'v9.9.9', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v9.9.9' });
+          const updAvail = UPDATE.state === 'available' && !!document.getElementById('btnDownloadUpdate') && /发现新版本 v9\\.9\\.9/.test(document.getElementById('updateStatus').textContent);
+          applyUpdateRelease({ tag_name: 'v1.6.2', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.2' });
+          const updLatest = UPDATE.state === 'latest' && document.getElementById('updateLink').style.display === 'none';
+          const verCmp = compareVersions('v1.6.2', '1.6.1') === 1 && compareVersions('1.6.2', 'v1.6.2') === 0 && compareVersions('1.6.1', '1.6.2') === -1;
+          r.push('about=' + aboutOk + '/updAvail=' + updAvail + '/updLatest=' + updLatest + '/verCmp=' + verCmp);
+          document.getElementById('main').scrollTop = 99999;
+          await new Promise(res => setTimeout(res, 450));
           const info = await window.desktopAPI.info();
           r.push('ver=' + info.version + '/' + info.electron);
           return r.join(' | ');
