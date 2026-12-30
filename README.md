@@ -4,28 +4,28 @@
 >
 > 本项目是一个 **AI Generated（AI 生成）** 项目：应用代码、界面设计、原创 Logo「折页方印」、使用说明、题库格式说明、示例题库与参考答案、桌面端源码与构建脚本均由 AI 生成或 AI 辅助生成，并由项目维护者进行本地运行验证、整理与发布。AI 生成内容可能存在遗漏或错误，题库参考答案仅供练习核对，请以教材为准。
 
-仿 iOS 26 液态玻璃风格的离线刷题应用（Windows 10/11 x64 桌面版 + 单文件网页版）。默认内置「C 语言」科目 335 题，支持「**科目 → 多题库**」两层结构，可在软件内自由新建/改名/编辑科目与题库，导入高数、英语、思政等 JSON 题库，并支持离线数学公式排版（标准 LaTeX 与纯文本数学自动识别）。
+仿 iOS 26 液态玻璃风格的离线刷题应用（Windows 10/11 x64 桌面版 + 单文件网页版）。默认内置「C 语言」科目 335 题，支持「**科目 → 多题库**」两层结构，可在软件内自由新建/改名/编辑科目与题库，导入高数、英语、思政等 JSON 题库，并支持离线数学公式排版（标准 LaTeX 与纯文本数学自动识别）。v1.6.2 新增侧栏版本号显示、设置页「关于与更新」、检查更新与 GitHub 仓库直达链接。
 
 <p align="center">
   <img src="./assets/logo.svg" width="144" alt="折页方印 Logo">
 </p>
 
-<p align="center"><sub>v1.6.1 原创几何 Logo「折页方印」：深空黑圆角底 + 象牙白圆角菱形方环 + 顶部苹果蓝折角 + 中心菱形留白</sub></p>
+<p align="center"><sub>v1.6.2 原创几何 Logo「折页方印」：深空黑圆角底 + 象牙白圆角菱形方环 + 顶部苹果蓝折角 + 中心菱形留白</sub></p>
 
 ## 下载与安装
 
 | 项目 | 当前状态 | 说明 |
 |---|---|---|
-| 最新版本 **v1.6.1** | **已发布至 GitHub Release（Latest）** | Release 附件名 `shuati-liquid-glass-v1.6.1-win-x64.zip`（115,954,102 字节，约 110.6 MiB），解压后运行 `刷题液态玻璃.exe` |
-| GitHub Release | **v1.6.1 为 Latest**；历史版本：v1.6.0、v1.3.2 | [v1.6.1 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.1) · [最新版直达](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/latest) |
-| 单文件网页版 | **v1.6.1（已同步）** | [`刷题液态玻璃-v1.6.1.html`](./刷题液态玻璃-v1.6.1.html)，离线可用，功能与桌面版一致（自动备份文件仅桌面版支持） |
-| 桌面端源码 | **已公开（v1.6.1）** | [`desktop/`](./desktop/)：Electron 主进程、preload、构建与冒烟测试脚本 |
-| 文档 / 示例题库 / Logo | 已同步至 **v1.6.1** | 见下方文件说明 |
+| 最新版本 **v1.6.2** | **已发布至 GitHub Release（Latest）** | Release 附件名 `shuati-liquid-glass-v1.6.2-win-x64.zip`（119,446,470 字节，约 113.9 MiB），解压后运行 `刷题液态玻璃.exe` |
+| GitHub Release | **v1.6.2 为 Latest**；历史版本：v1.6.1、v1.6.0、v1.3.2 | [v1.6.2 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.2) · [最新版直达](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/latest) |
+| 单文件网页版 | **v1.6.2（已同步）** | [`刷题液态玻璃-v1.6.2.html`](./刷题液态玻璃-v1.6.2.html)，离线可用，功能与桌面版一致（自动备份文件仅桌面版支持） |
+| 桌面端源码 | **已公开（v1.6.2）** | [`desktop/`](./desktop/)：Electron 主进程、preload、构建与冒烟测试脚本 |
+| 文档 / 示例题库 / Logo | 已同步至 **v1.6.2** | 见下方文件说明 |
 | 开源许可证 | **MIT** | 见 [`LICENSE`](./LICENSE) |
 
-**下载安装（v1.6.1）**：打开 [v1.6.1 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.1)，在 **Assets** 里下载 [`shuati-liquid-glass-v1.6.1-win-x64.zip`](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/download/v1.6.1/shuati-liquid-glass-v1.6.1-win-x64.zip)，解压得到 `刷题液态玻璃-v1.6.1-win-x64` 文件夹，双击其中的 `刷题液态玻璃.exe` 即可。请保留整个文件夹，不要只单独移动 exe。
+**下载安装（v1.6.2）**：打开 [v1.6.2 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.2)，在 **Assets** 里下载 [`shuati-liquid-glass-v1.6.2-win-x64.zip`](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/download/v1.6.2/shuati-liquid-glass-v1.6.2-win-x64.zip)，解压得到 `刷题液态玻璃-v1.6.2-win-x64` 文件夹，双击其中的 `刷题液态玻璃.exe` 即可。请保留整个文件夹，不要只单独移动 exe。
 
-> 文件名说明：维护者本地生成的原始包名为 `刷题液态玻璃-v1.6.1-win-x64.zip`；GitHub 上传附件时会过滤中文文件名，Release 上的实际附件名为 `shuati-liquid-glass-v1.6.1-win-x64.zip`，内容与 SHA-256 完全一致（`30350902fbbb693d3793b8efd708a91dcf6fed4259af53f46dd076499ab2a129`）。
+> 文件名说明：维护者本地生成的原始包名为 `刷题液态玻璃-v1.6.2-win-x64.zip`；GitHub 上传附件时会过滤中文文件名，Release 上的实际附件名为 `shuati-liquid-glass-v1.6.2-win-x64.zip`，内容与 SHA-256 完全一致（`86db7df6e5a7e0ea5a0781c94dd46cdfa34d41a3671d618a90b8613d68d2f742`）。
 
 **相关文档**：
 
@@ -35,17 +35,17 @@
 - 发版前自动化冒烟与手工回归项：见 [`发布前测试清单.md`](./发布前测试清单.md)
 - 桌面端源码与重新打包：见 [`desktop/README.md`](./desktop/README.md)
 
-**历史版本（仅旧版存档）**：[v1.6.0 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.0)（`shuati-liquid-glass-v1.6.0-win-x64.zip`）· [v1.3.2 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.3.2)（旧 `C语言刷题液态玻璃` ZIP）。v1.3.2 网页版仅保留在旧标签 v1.3.2 中，仓库主页不再提供旧版网页文件。
+**历史版本（仅旧版存档）**：[v1.6.1 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.1)（`shuati-liquid-glass-v1.6.1-win-x64.zip`）· [v1.6.0 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.0)（`shuati-liquid-glass-v1.6.0-win-x64.zip`）· [v1.3.2 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.3.2)（旧 `C语言刷题液态玻璃` ZIP）。旧版网页文件保留在对应标签中，仓库主页提供最新版 `刷题液态玻璃-v1.6.2.html`。
 
 ## 文件说明
 
 | 文件 | 说明 |
 |---|---|
-| `刷题液态玻璃-v1.6.1.html` | v1.6.1 单文件网页版（离线可用，含全部界面、公式排版、严格校验、审核标记、纠错与完整备份） |
-| `desktop/main.js`、`desktop/preload.js` | v1.6.1 Electron 主进程与安全预加载桥接（含自动备份 IPC、原子写入与冒烟测试） |
+| `刷题液态玻璃-v1.6.2.html` | v1.6.2 单文件网页版（在 v1.6.1 全功能基础上新增侧栏/设置页版本号、自动与手动检查更新、GitHub 仓库直达） |
+| `desktop/main.js`、`desktop/preload.js` | v1.6.2 Electron 主进程与安全预加载桥接（含自动备份 IPC、原子写入与冒烟测试，冒烟覆盖版本/关于卡片） |
 | `desktop/package.json`、`desktop/build.mjs`、`desktop/prepare.mjs` | 桌面端依赖、构建脚本与准备脚本（与 Release 成品参数一致）；`desktop/icon.ico` 为「折页方印」图标 |
-| `安装包与Release操作说明.md` | 下载/安装/校验/升级/卸载、v1.6.1 Release 发布记录与常见问题 |
-| `使用说明.txt` | v1.6.1 使用说明（数据安全、答案审核、题目纠错、自动备份、界面操作） |
+| `安装包与Release操作说明.md` | 下载/安装/校验/升级/卸载、v1.6.2 Release 发布记录与常见问题 |
+| `使用说明.txt` | v1.6.2 使用说明（版本号、检查更新、GitHub 仓库链接及 v1.6.1 数据安全/审核/纠错/自动备份） |
 | `题库格式说明.md` | `cquiz-subject-v2` 格式、新增 `review`/`ansSrc` 字段、严格校验错误表、AI 生成 JSON 提示词 |
 | `发布前测试清单.md` | 自动化冒烟结果、手工回归清单、发布前检查项 |
 | `示例题库-高数.json` | 高数示例题库（10 题，`cquiz-subject-v1` 旧版单题库格式） |
@@ -53,6 +53,14 @@
 | `不定积分.json` | 不定积分单题库（40 题，适合用「＋ 添加题库」加入已有高数科目） |
 | `assets/logo.svg` | v1.6.1 原创几何 Logo「折页方印」矢量图 |
 | `LICENSE` | MIT 开源许可证 |
+
+## v1.6.2 更新亮点（版本号 + 检查更新 + GitHub 直达）
+
+- **侧栏常驻版本号与仓库链接**：侧栏底部新增 `v1.6.2` 胶囊按钮和 `GitHub ↗` 文字链接；点版本号直接跳到 设置 → 关于与更新，点 `GitHub ↗` 用系统浏览器打开仓库。
+- **设置页「关于与更新」卡片**：显示当前版本号、更新状态、`检查更新` 按钮与 `打开 GitHub 仓库 ↗` 按钮，整体沿用纯黑/纯白 Liquid Glass 玻璃卡片风格。
+- **启动自动检查更新（静默）**：软件启动约 2 秒后通过 GitHub Releases API 获取最新 Release 并比较版本号；发现新版本时侧栏版本号高亮、设置页显示 `前往下载` 按钮并弹出提示；只提示与跳转下载页，不静默下载或安装。
+- **手动检查更新与容错**：设置页可手动点 `检查更新`，显示「已是最新版本 / 发现新版本 / 当前版本高于最新 Release / 检查失败」等状态；8 秒超时、离线或 GitHub API 限流时只提示错误，不影响离线刷题，仍可点 GitHub 仓库链接手动查看。
+- **兼容与沿用**：本地进度、题库、设置、自动备份与旧数据目录全部沿用；网页版与桌面版同步更新到 v1.6.2。
 
 ## v1.6.1 更新亮点（数据安全 + 答案可信度）
 
@@ -75,19 +83,20 @@
 
 ## 快速上手
 
-1. **桌面版**：从 [v1.6.1 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.1) 下载 `shuati-liquid-glass-v1.6.1-win-x64.zip` → 解压 → 双击 `刷题液态玻璃.exe`；请保留整个文件夹。
-2. **网页版**：直接用浏览器打开 `刷题液态玻璃-v1.6.1.html`（离线单文件，所有功能本地运行；自动备份文件仅桌面版支持）。
+1. **桌面版**：从 [v1.6.2 Release](https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.2) 下载 `shuati-liquid-glass-v1.6.2-win-x64.zip` → 解压 → 双击 `刷题液态玻璃.exe`；请保留整个文件夹。
+2. **网页版**：直接用浏览器打开 `刷题液态玻璃-v1.6.2.html`（离线单文件，所有功能本地运行；自动备份文件仅桌面版支持）。
 3. **切换科目 / 题库**：首页点「科目」选科目，再在「题库」一栏点选当前科目的题库；也可在「设置 → 科目与题库」点整行切换。
 4. **导入题库**：设置 → 科目与题库 →「导入科目 / 多题库包（.json）」；给已有科目加题库则点该科目下方的「＋ 添加题库」。导入出错时会明确提示 `banks[i].questions[j].字段`。
-5. **查看答案可信度**：答题页题目顶部有审核状态标签，题目下方可「标为已人工核对」或「题目纠错」。
-6. **备份与恢复**：设置 → 数据 →「导出完整备份 / 导入备份」；桌面版可点「恢复自动备份」查看滚动备份。
+5. **查看版本与更新**：侧栏底部点 `v1.6.2` 或进入 设置 → 关于与更新，可查看版本号、点「检查更新」或「打开 GitHub 仓库 ↗」。
+6. **查看答案可信度**：答题页题目顶部有审核状态标签，题目下方可「标为已人工核对」或「题目纠错」。
+7. **备份与恢复**：设置 → 数据 →「导出完整备份 / 导入备份」；桌面版可点「恢复自动备份」查看滚动备份。
 
 ## 说明
 
-- 进度只保存在本机（`%APPDATA%\C语言刷题液态玻璃`，v1.6.1 继续沿用）；换机可用「导出完整备份」迁移；
+- 进度只保存在本机（`%APPDATA%\C语言刷题液态玻璃`，v1.6.2 继续沿用）；换机可用「导出完整备份」迁移；
 - 桌面版自动备份目录为 `%APPDATA%\C语言刷题液态玻璃\backups`；
 - C 语言题库来自《C 习题集》（Word 版），原始文档未附带答案，程序内参考答案由 AI 依据题干整理，个别可能有误，界面已明确标注「AI 整理 · 未人工核对」，存疑时请使用「题目纠错」并以教材为准；导入科目的答案准确性由题库文件本身决定；
-- 日志、构建目录与二进制成品不随仓库正文提交；v1.6.1 单文件网页版约 2.4 MB 以文本提交；
+- 日志、构建目录与二进制成品不随仓库正文提交；v1.6.2 单文件网页版约 2.4 MB 以文本提交；
 - 本项目以 MIT License 发布，详见 [`LICENSE`](./LICENSE)。
 
 ## AI Generated 声明
