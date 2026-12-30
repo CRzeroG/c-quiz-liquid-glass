@@ -248,9 +248,9 @@ if (!gotLock) {
           const aboutOk = !!(document.getElementById('aboutCard') && document.getElementById('verPill') && document.getElementById('verPill').textContent === 'v' + APP_VERSION && document.getElementById('btnCheckUpdate') && /github\\.com\\/CRzeroG\\/c-quiz-liquid-glass/.test(document.getElementById('btnGithubRepo').href));
           applyUpdateRelease({ tag_name: 'v9.9.9', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v9.9.9' });
           const updAvail = UPDATE.state === 'available' && !!document.getElementById('btnDownloadUpdate') && /发现新版本 v9\\.9\\.9/.test(document.getElementById('updateStatus').textContent);
-          applyUpdateRelease({ tag_name: 'v1.6.3', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.3' });
+          applyUpdateRelease({ tag_name: 'v1.6.4', html_url: 'https://github.com/CRzeroG/c-quiz-liquid-glass/releases/tag/v1.6.4' });
           const updLatest = UPDATE.state === 'latest' && document.getElementById('updateLink').style.display === 'none';
-          const verCmp = compareVersions('v1.6.3', '1.6.2') === 1 && compareVersions('1.6.3', 'v1.6.3') === 0 && compareVersions('1.6.2', '1.6.3') === -1;
+          const verCmp = compareVersions('v1.6.4', '1.6.3') === 1 && compareVersions('1.6.4', 'v1.6.4') === 0 && compareVersions('1.6.3', '1.6.4') === -1;
           r.push('about=' + aboutOk + '/updAvail=' + updAvail + '/updLatest=' + updLatest + '/verCmp=' + verCmp);
           // --- v1.6.3 拖拽导入：单文件 + 多文件（含备份文件跳过）---
           go('home');
@@ -284,6 +284,29 @@ if (!gotLock) {
           document.getElementById('main').scrollTop = 99999;
           await new Promise(res => setTimeout(res, 450));
           const info = await window.desktopAPI.info();
+          // --- v1.6.4 统计页：按日期排序 / 按日期与题库统计 ---
+          go('stats');
+          const todayKeyNow = todayStr();
+          const statsToday = dailyEntryOf(todayKeyNow);
+          const statsHasFlow = document.querySelectorAll('.daily-chart .dc-col').length === 14;
+          S.daily['2026-01-02'] = { total: 4, correct: 3, wrong: 1, unknown: 0, banks: { 'smoke-math::b1': { subjectId: 'smoke-math', subjectName: '数学冒烟', bankId: 'b1', bankName: 'B1', total: 4, correct: 3, wrong: 1 } } };
+          S.daily['2026-01-01'] = 2;
+          go('stats');
+          const orderDesc = Array.from(document.querySelectorAll('.daily-row')).map(x => x.dataset.date);
+          const descOk = orderDesc[orderDesc.length - 2] === '2026-01-02' && orderDesc[orderDesc.length - 1] === '2026-01-01' && orderDesc.indexOf(todayKeyNow) === 0;
+          document.getElementById('btnDailySort').click();
+          const orderAsc = Array.from(document.querySelectorAll('.daily-row')).map(x => x.dataset.date);
+          const ascOk = orderAsc[0] === '2026-01-01' && orderAsc[1] === '2026-01-02' && orderAsc[orderAsc.length - 1] === todayKeyNow;
+          document.getElementById('btnDailySort').click();
+          document.querySelector('#statsRangeSeg button[data-stats-range="7"]').click();
+          const range7 = Array.from(document.querySelectorAll('.daily-row')).map(x => x.dataset.date);
+          const range7Ok = range7.length === 1 && range7[0] === todayKeyNow;
+          document.querySelector('#statsRangeSeg button[data-stats-range="all"]').click();
+          const legacyRow = document.querySelector('.daily-row[data-date="2026-01-01"]');
+          const legacyOk = !!legacyRow && /旧版记录/.test(legacyRow.textContent) && /—/.test(legacyRow.textContent);
+          const todayRowNow = document.querySelector('.daily-row[data-date="' + todayKeyNow + '"]');
+          const bankChips = todayRowNow ? todayRowNow.querySelectorAll('.db-chip').length : 0;
+          r.push('statsDaily=' + (!!statsToday && statsToday.total >= 1 && statsHasFlow) + '/desc=' + descOk + '/asc=' + ascOk + '/range7=' + range7Ok + '/legacy=' + legacyOk + '/bankChips=' + bankChips + '/norm=' + (normalizeDailyEntry(5).unknown === 5 && normalizeDailyEntry(5).total === 5));
           r.push('ver=' + info.version + '/' + info.electron);
           return r.join(' | ');
         })()`);

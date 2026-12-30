@@ -1,7 +1,7 @@
 {
   "name": "c-quiz-liquid-glass",
   "productName": "刷题液态玻璃",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "刷题 · 多科目题库 · 桌面版（iOS 26 液态玻璃风格，离线可用）",
   "main": "main.js",
   "author": "cquiz",
